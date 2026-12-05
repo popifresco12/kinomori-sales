@@ -1,17 +1,17 @@
 {
  "meta": {
   "titulo": "Kinomori — Dashboard de Ventas",
-  "fuente": "kinomori_comandas.xlsx (68 hojas de comandas manuscritas)",
+  "fuente": "kinomori_comandas.xlsx (69 hojas de comandas manuscritas)",
   "moneda": "MAD (dirhams marroquíes)",
   "eur_rate": 10.8,
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-05",
   "nota": "Incluye 9 hojas de menú ampliado. Catálogo normalizado (sinónimos unificados). Bebidas fuera del top platos."
  },
  "totales": {
-  "ingreso_mad": 166619.0,
-  "ingreso_eur": 15427.69,
-  "fotos": 68,
-  "lineas": 2596,
+  "ingreso_mad": 170664.0,
+  "ingreso_eur": 15802.22,
+  "fotos": 69,
+  "lineas": 2652,
   "platos_unicos": 107,
   "bebidas_unicas": 28
  },
@@ -491,78 +491,85 @@
    "ingreso_eur": 309.72,
    "lineas": 55,
    "fecha": "2026-12-03"
+  },
+  {
+   "foto": "69",
+   "ingreso_mad": 4045.0,
+   "ingreso_eur": 374.54,
+   "lineas": 58,
+   "fecha": "2026-12-05"
   }
  ],
  "top_platos": [
   {
    "nombre": "Dumpling Beef",
    "tipo": "Plato",
-   "veces": 269,
-   "cantidad": 336,
-   "ingreso_mad": 20835,
+   "veces": 277,
+   "cantidad": 345,
+   "ingreso_mad": 21420,
    "precio_medio": 65,
    "categoria": "Dumplings"
   },
   {
    "nombre": "Nasi Goreng",
    "tipo": "Plato",
-   "veces": 183,
-   "cantidad": 204,
-   "ingreso_mad": 13235,
+   "veces": 187,
+   "cantidad": 210,
+   "ingreso_mad": 13665,
    "precio_medio": 65,
    "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Peanut Noodles",
    "tipo": "Plato",
-   "veces": 177,
-   "cantidad": 196,
-   "ingreso_mad": 12705,
+   "veces": 180,
+   "cantidad": 199,
+   "ingreso_mad": 12930,
    "precio_medio": 65,
    "categoria": "Fideos"
   },
   {
    "nombre": "Dumpling Veg",
    "tipo": "Plato",
-   "veces": 161,
-   "cantidad": 194,
-   "ingreso_mad": 11131,
+   "veces": 163,
+   "cantidad": 196,
+   "ingreso_mad": 11251,
    "precio_medio": 60,
    "categoria": "Dumplings"
   },
   {
    "nombre": "Pho",
    "tipo": "Plato",
-   "veces": 101,
-   "cantidad": 118,
-   "ingreso_mad": 8875,
+   "veces": 106,
+   "cantidad": 124,
+   "ingreso_mad": 9325,
    "precio_medio": 75,
    "categoria": "Fideos"
   },
   {
    "nombre": "Thai Kra Pao Beef Rice",
    "tipo": "Plato",
-   "veces": 107,
-   "cantidad": 114,
-   "ingreso_mad": 8465,
+   "veces": 109,
+   "cantidad": 116,
+   "ingreso_mad": 8615,
    "precio_medio": 75,
    "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Mie Goreng",
    "tipo": "Plato",
-   "veces": 97,
-   "cantidad": 108,
-   "ingreso_mad": 7505,
+   "veces": 100,
+   "cantidad": 112,
+   "ingreso_mad": 7795,
    "precio_medio": 70,
    "categoria": "Fideos"
   },
   {
    "nombre": "Dandan Noodles",
    "tipo": "Plato",
-   "veces": 78,
-   "cantidad": 94,
-   "ingreso_mad": 6690,
+   "veces": 82,
+   "cantidad": 98,
+   "ingreso_mad": 6990,
    "precio_medio": 75,
    "categoria": "Fideos"
   },
@@ -576,6 +583,15 @@
    "categoria": "Arroz & Salteados"
   },
   {
+   "nombre": "Zhajiang Noodles",
+   "tipo": "Plato",
+   "veces": 58,
+   "cantidad": 66,
+   "ingreso_mad": 4720,
+   "precio_medio": 75,
+   "categoria": "Fideos"
+  },
+  {
    "nombre": "Mee Siam",
    "tipo": "Plato",
    "veces": 58,
@@ -585,30 +601,21 @@
    "categoria": "Curries"
   },
   {
-   "nombre": "Zhajiang Noodles",
+   "nombre": "Hainan Chicken",
    "tipo": "Plato",
    "veces": 56,
-   "cantidad": 64,
-   "ingreso_mad": 4580,
-   "precio_medio": 75,
-   "categoria": "Fideos"
+   "cantidad": 59,
+   "ingreso_mad": 4650,
+   "precio_medio": 80,
+   "categoria": "Otros"
   },
   {
    "nombre": "Kung Pao",
    "tipo": "Plato",
-   "veces": 54,
-   "cantidad": 56,
-   "ingreso_mad": 4080,
+   "veces": 56,
+   "cantidad": 58,
+   "ingreso_mad": 4230,
    "precio_medio": 75,
-   "categoria": "Otros"
-  },
-  {
-   "nombre": "Hainan Chicken",
-   "tipo": "Plato",
-   "veces": 54,
-   "cantidad": 56,
-   "ingreso_mad": 4395,
-   "precio_medio": 80,
    "categoria": "Otros"
   },
   {
@@ -650,9 +657,9 @@
   {
    "nombre": "Korean Bibimbap Chicken",
    "tipo": "Plato",
-   "veces": 17,
-   "cantidad": 19,
-   "ingreso_mad": 1615,
+   "veces": 20,
+   "cantidad": 22,
+   "ingreso_mad": 1870,
    "precio_medio": 85,
    "categoria": "Arroz & Salteados"
   },
@@ -679,45 +686,45 @@
   {
    "nombre": "Cola",
    "tipo": "Bebida",
-   "veces": 128,
-   "cantidad": 193,
-   "ingreso_mad": 3105,
+   "veces": 130,
+   "cantidad": 199,
+   "ingreso_mad": 3225,
    "precio_medio": 20,
    "categoria": "Bebidas"
   },
   {
    "nombre": "Water",
    "tipo": "Bebida",
-   "veces": 154,
-   "cantidad": 180,
-   "ingreso_mad": 3075,
+   "veces": 157,
+   "cantidad": 183,
+   "ingreso_mad": 3135,
    "precio_medio": 20,
    "categoria": "Bebidas"
   },
   {
    "nombre": "Lemonade",
    "tipo": "Bebida",
-   "veces": 106,
-   "cantidad": 143,
-   "ingreso_mad": 4235,
+   "veces": 108,
+   "cantidad": 147,
+   "ingreso_mad": 4355,
    "precio_medio": 30,
    "categoria": "Bebidas"
   },
   {
    "nombre": "Sparkling Water",
    "tipo": "Bebida",
-   "veces": 95,
-   "cantidad": 128,
-   "ingreso_mad": 2052,
+   "veces": 98,
+   "cantidad": 132,
+   "ingreso_mad": 2112,
    "precio_medio": 15,
    "categoria": "Bebidas"
   },
   {
    "nombre": "Cold Tea",
    "tipo": "Bebida",
-   "veces": 66,
-   "cantidad": 82,
-   "ingreso_mad": 1760,
+   "veces": 68,
+   "cantidad": 85,
+   "ingreso_mad": 1820,
    "precio_medio": 20,
    "categoria": "Bebidas"
   },
@@ -771,72 +778,72 @@
   {
    "nombre": "Dumpling Beef",
    "tipo": "Plato",
-   "veces": 269,
-   "cantidad": 336,
-   "ingreso_mad": 20835,
+   "veces": 277,
+   "cantidad": 345,
+   "ingreso_mad": 21420,
    "precio_medio": 65,
    "categoria": "Dumplings"
   },
   {
    "nombre": "Nasi Goreng",
    "tipo": "Plato",
-   "veces": 183,
-   "cantidad": 204,
-   "ingreso_mad": 13235,
+   "veces": 187,
+   "cantidad": 210,
+   "ingreso_mad": 13665,
    "precio_medio": 65,
    "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Peanut Noodles",
    "tipo": "Plato",
-   "veces": 177,
-   "cantidad": 196,
-   "ingreso_mad": 12705,
+   "veces": 180,
+   "cantidad": 199,
+   "ingreso_mad": 12930,
    "precio_medio": 65,
    "categoria": "Fideos"
   },
   {
    "nombre": "Dumpling Veg",
    "tipo": "Plato",
-   "veces": 161,
-   "cantidad": 194,
-   "ingreso_mad": 11131,
+   "veces": 163,
+   "cantidad": 196,
+   "ingreso_mad": 11251,
    "precio_medio": 60,
    "categoria": "Dumplings"
   },
   {
    "nombre": "Pho",
    "tipo": "Plato",
-   "veces": 101,
-   "cantidad": 118,
-   "ingreso_mad": 8875,
+   "veces": 106,
+   "cantidad": 124,
+   "ingreso_mad": 9325,
    "precio_medio": 75,
    "categoria": "Fideos"
   },
   {
    "nombre": "Thai Kra Pao Beef Rice",
    "tipo": "Plato",
-   "veces": 107,
-   "cantidad": 114,
-   "ingreso_mad": 8465,
+   "veces": 109,
+   "cantidad": 116,
+   "ingreso_mad": 8615,
    "precio_medio": 75,
    "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Mie Goreng",
    "tipo": "Plato",
-   "veces": 97,
-   "cantidad": 108,
-   "ingreso_mad": 7505,
+   "veces": 100,
+   "cantidad": 112,
+   "ingreso_mad": 7795,
    "precio_medio": 70,
    "categoria": "Fideos"
   },
   {
    "nombre": "Dandan Noodles",
    "tipo": "Plato",
-   "veces": 78,
-   "cantidad": 94,
-   "ingreso_mad": 6690,
+   "veces": 82,
+   "cantidad": 98,
+   "ingreso_mad": 6990,
    "precio_medio": 75,
    "categoria": "Fideos"
   },
@@ -850,6 +857,15 @@
    "categoria": "Arroz & Salteados"
   },
   {
+   "nombre": "Zhajiang Noodles",
+   "tipo": "Plato",
+   "veces": 58,
+   "cantidad": 66,
+   "ingreso_mad": 4720,
+   "precio_medio": 75,
+   "categoria": "Fideos"
+  },
+  {
    "nombre": "Mee Siam",
    "tipo": "Plato",
    "veces": 58,
@@ -859,30 +875,21 @@
    "categoria": "Curries"
   },
   {
-   "nombre": "Zhajiang Noodles",
+   "nombre": "Hainan Chicken",
    "tipo": "Plato",
    "veces": 56,
-   "cantidad": 64,
-   "ingreso_mad": 4580,
-   "precio_medio": 75,
-   "categoria": "Fideos"
+   "cantidad": 59,
+   "ingreso_mad": 4650,
+   "precio_medio": 80,
+   "categoria": "Otros"
   },
   {
    "nombre": "Kung Pao",
    "tipo": "Plato",
-   "veces": 54,
-   "cantidad": 56,
-   "ingreso_mad": 4080,
+   "veces": 56,
+   "cantidad": 58,
+   "ingreso_mad": 4230,
    "precio_medio": 75,
-   "categoria": "Otros"
-  },
-  {
-   "nombre": "Hainan Chicken",
-   "tipo": "Plato",
-   "veces": 54,
-   "cantidad": 56,
-   "ingreso_mad": 4395,
-   "precio_medio": 80,
    "categoria": "Otros"
   },
   {
@@ -924,9 +931,9 @@
   {
    "nombre": "Korean Bibimbap Chicken",
    "tipo": "Plato",
-   "veces": 17,
-   "cantidad": 19,
-   "ingreso_mad": 1615,
+   "veces": 20,
+   "cantidad": 22,
+   "ingreso_mad": 1870,
    "precio_medio": 85,
    "categoria": "Arroz & Salteados"
   },
@@ -1048,6 +1055,15 @@
    "categoria": "Otros"
   },
   {
+   "nombre": "Korean Bibimbap Veg",
+   "tipo": "Plato",
+   "veces": 6,
+   "cantidad": 7,
+   "ingreso_mad": 525,
+   "precio_medio": 75,
+   "categoria": "Arroz & Salteados"
+  },
+  {
    "nombre": "Korean Amber",
    "tipo": "Plato",
    "veces": 6,
@@ -1066,13 +1082,13 @@
    "categoria": "Dumplings"
   },
   {
-   "nombre": "Korean Bibimbap Veg",
+   "nombre": "Beijing Zhajiang Veg",
    "tipo": "Plato",
    "veces": 5,
    "cantidad": 6,
-   "ingreso_mad": 450,
-   "precio_medio": 75,
-   "categoria": "Arroz & Salteados"
+   "ingreso_mad": 390,
+   "precio_medio": 65,
+   "categoria": "Fideos"
   },
   {
    "nombre": "Dumpling Beef Spicy",
@@ -1147,13 +1163,13 @@
    "categoria": "Fideos"
   },
   {
-   "nombre": "Beijing Zhajiang Veg",
+   "nombre": "Kung Pao au",
    "tipo": "Plato",
-   "veces": 3,
+   "veces": 4,
    "cantidad": 4,
-   "ingreso_mad": 260,
-   "precio_medio": 65,
-   "categoria": "Fideos"
+   "ingreso_mad": 300,
+   "precio_medio": 85,
+   "categoria": "Otros"
   },
   {
    "nombre": "Korean Chicken",
@@ -1217,15 +1233,6 @@
    "ingreso_mad": 230,
    "precio_medio": 75,
    "categoria": "Fideos"
-  },
-  {
-   "nombre": "Kung Pao au",
-   "tipo": "Plato",
-   "veces": 3,
-   "cantidad": 3,
-   "ingreso_mad": 235,
-   "precio_medio": 85,
-   "categoria": "Otros"
   },
   {
    "nombre": "Thai Green Curry Veg",
@@ -1736,45 +1743,45 @@
   {
    "nombre": "Cola",
    "tipo": "Bebida",
-   "veces": 128,
-   "cantidad": 193,
-   "ingreso_mad": 3105,
+   "veces": 130,
+   "cantidad": 199,
+   "ingreso_mad": 3225,
    "precio_medio": 20,
    "categoria": "Bebidas"
   },
   {
    "nombre": "Water",
    "tipo": "Bebida",
-   "veces": 154,
-   "cantidad": 180,
-   "ingreso_mad": 3075,
+   "veces": 157,
+   "cantidad": 183,
+   "ingreso_mad": 3135,
    "precio_medio": 20,
    "categoria": "Bebidas"
   },
   {
    "nombre": "Lemonade",
    "tipo": "Bebida",
-   "veces": 106,
-   "cantidad": 143,
-   "ingreso_mad": 4235,
+   "veces": 108,
+   "cantidad": 147,
+   "ingreso_mad": 4355,
    "precio_medio": 30,
    "categoria": "Bebidas"
   },
   {
    "nombre": "Sparkling Water",
    "tipo": "Bebida",
-   "veces": 95,
-   "cantidad": 128,
-   "ingreso_mad": 2052,
+   "veces": 98,
+   "cantidad": 132,
+   "ingreso_mad": 2112,
    "precio_medio": 15,
    "categoria": "Bebidas"
   },
   {
    "nombre": "Cold Tea",
    "tipo": "Bebida",
-   "veces": 66,
-   "cantidad": 82,
-   "ingreso_mad": 1760,
+   "veces": 68,
+   "cantidad": 85,
+   "ingreso_mad": 1820,
    "precio_medio": 20,
    "categoria": "Bebidas"
   },
@@ -2019,18 +2026,18 @@
   {
    "nombre": "Nasi Goreng",
    "tipo": "Plato",
-   "veces": 183,
-   "cantidad": 204,
-   "ingreso_mad": 13235,
+   "veces": 187,
+   "cantidad": 210,
+   "ingreso_mad": 13665,
    "precio_medio": 65,
    "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Thai Kra Pao Beef Rice",
    "tipo": "Plato",
-   "veces": 107,
-   "cantidad": 114,
-   "ingreso_mad": 8465,
+   "veces": 109,
+   "cantidad": 116,
+   "ingreso_mad": 8615,
    "precio_medio": 75,
    "categoria": "Arroz & Salteados"
   },
@@ -2044,21 +2051,21 @@
    "categoria": "Arroz & Salteados"
   },
   {
-   "nombre": "Kung Pao",
+   "nombre": "Hainan Chicken",
    "tipo": "Plato",
-   "veces": 54,
-   "cantidad": 56,
-   "ingreso_mad": 4080,
-   "precio_medio": 75,
+   "veces": 56,
+   "cantidad": 59,
+   "ingreso_mad": 4650,
+   "precio_medio": 80,
    "categoria": "Otros"
   },
   {
-   "nombre": "Hainan Chicken",
+   "nombre": "Kung Pao",
    "tipo": "Plato",
-   "veces": 54,
-   "cantidad": 56,
-   "ingreso_mad": 4395,
-   "precio_medio": 80,
+   "veces": 56,
+   "cantidad": 58,
+   "ingreso_mad": 4230,
+   "precio_medio": 75,
    "categoria": "Otros"
   },
   {
@@ -2073,27 +2080,27 @@
   {
    "nombre": "Korean Bibimbap Chicken",
    "tipo": "Plato",
-   "veces": 17,
-   "cantidad": 19,
-   "ingreso_mad": 1615,
+   "veces": 20,
+   "cantidad": 22,
+   "ingreso_mad": 1870,
    "precio_medio": 85,
    "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Korean Bibimbap Veg",
    "tipo": "Plato",
-   "veces": 5,
-   "cantidad": 6,
-   "ingreso_mad": 450,
+   "veces": 6,
+   "cantidad": 7,
+   "ingreso_mad": 525,
    "precio_medio": 75,
    "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Kung Pao au",
    "tipo": "Plato",
-   "veces": 3,
-   "cantidad": 3,
-   "ingreso_mad": 235,
+   "veces": 4,
+   "cantidad": 4,
+   "ingreso_mad": 300,
    "precio_medio": 85,
    "categoria": "Otros"
   },
@@ -2147,45 +2154,45 @@
   {
    "nombre": "Peanut Noodles",
    "tipo": "Plato",
-   "veces": 177,
-   "cantidad": 196,
-   "ingreso_mad": 12705,
+   "veces": 180,
+   "cantidad": 199,
+   "ingreso_mad": 12930,
    "precio_medio": 65,
    "categoria": "Fideos"
   },
   {
    "nombre": "Pho",
    "tipo": "Plato",
-   "veces": 101,
-   "cantidad": 118,
-   "ingreso_mad": 8875,
+   "veces": 106,
+   "cantidad": 124,
+   "ingreso_mad": 9325,
    "precio_medio": 75,
    "categoria": "Fideos"
   },
   {
    "nombre": "Mie Goreng",
    "tipo": "Plato",
-   "veces": 97,
-   "cantidad": 108,
-   "ingreso_mad": 7505,
+   "veces": 100,
+   "cantidad": 112,
+   "ingreso_mad": 7795,
    "precio_medio": 70,
    "categoria": "Fideos"
   },
   {
    "nombre": "Dandan Noodles",
    "tipo": "Plato",
-   "veces": 78,
-   "cantidad": 94,
-   "ingreso_mad": 6690,
+   "veces": 82,
+   "cantidad": 98,
+   "ingreso_mad": 6990,
    "precio_medio": 75,
    "categoria": "Fideos"
   },
   {
    "nombre": "Zhajiang Noodles",
    "tipo": "Plato",
-   "veces": 56,
-   "cantidad": 64,
-   "ingreso_mad": 4580,
+   "veces": 58,
+   "cantidad": 66,
+   "ingreso_mad": 4720,
    "precio_medio": 75,
    "categoria": "Fideos"
   },
@@ -2253,6 +2260,15 @@
    "categoria": "Fideos"
   },
   {
+   "nombre": "Beijing Zhajiang Veg",
+   "tipo": "Plato",
+   "veces": 5,
+   "cantidad": 6,
+   "ingreso_mad": 390,
+   "precio_medio": 65,
+   "categoria": "Fideos"
+  },
+  {
    "nombre": "Miso Dandan",
    "tipo": "Plato",
    "veces": 5,
@@ -2277,15 +2293,6 @@
    "cantidad": 4,
    "ingreso_mad": 300,
    "precio_medio": 75,
-   "categoria": "Fideos"
-  },
-  {
-   "nombre": "Beijing Zhajiang Veg",
-   "tipo": "Plato",
-   "veces": 3,
-   "cantidad": 4,
-   "ingreso_mad": 260,
-   "precio_medio": 65,
    "categoria": "Fideos"
   },
   {
