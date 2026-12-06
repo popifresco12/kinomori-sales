@@ -4,14 +4,14 @@
   "fuente": "kinomori_comandas.xlsx (69 hojas de comandas manuscritas)",
   "moneda": "MAD (dirhams marroquíes)",
   "eur_rate": 10.8,
-  "generated_at": "2026-12-05",
+  "generated_at": "2026-12-06",
   "nota": "Incluye 9 hojas de menú ampliado. Catálogo normalizado (sinónimos unificados). Bebidas fuera del top platos."
  },
  "totales": {
-  "ingreso_mad": 170664.0,
-  "ingreso_eur": 15802.22,
+  "ingreso_mad": 170769.0,
+  "ingreso_eur": 15811.94,
   "fotos": 69,
-  "lineas": 2652,
+  "lineas": 2654,
   "platos_unicos": 107,
   "bebidas_unicas": 28
  },
@@ -494,9 +494,9 @@
   },
   {
    "foto": "69",
-   "ingreso_mad": 4045.0,
-   "ingreso_eur": 374.54,
-   "lineas": 58,
+   "ingreso_mad": 4150.0,
+   "ingreso_eur": 384.26,
+   "lineas": 60,
    "fecha": "2026-12-05"
   }
  ],
@@ -558,9 +558,9 @@
   {
    "nombre": "Mie Goreng",
    "tipo": "Plato",
-   "veces": 100,
-   "cantidad": 112,
-   "ingreso_mad": 7795,
+   "veces": 101,
+   "cantidad": 113,
+   "ingreso_mad": 7870,
    "precio_medio": 70,
    "categoria": "Fideos"
   },
@@ -704,9 +704,9 @@
   {
    "nombre": "Lemonade",
    "tipo": "Bebida",
-   "veces": 108,
-   "cantidad": 147,
-   "ingreso_mad": 4355,
+   "veces": 109,
+   "cantidad": 148,
+   "ingreso_mad": 4385,
    "precio_medio": 30,
    "categoria": "Bebidas"
   },
@@ -832,9 +832,9 @@
   {
    "nombre": "Mie Goreng",
    "tipo": "Plato",
-   "veces": 100,
-   "cantidad": 112,
-   "ingreso_mad": 7795,
+   "veces": 101,
+   "cantidad": 113,
+   "ingreso_mad": 7870,
    "precio_medio": 70,
    "categoria": "Fideos"
   },
@@ -1761,9 +1761,9 @@
   {
    "nombre": "Lemonade",
    "tipo": "Bebida",
-   "veces": 108,
-   "cantidad": 147,
-   "ingreso_mad": 4355,
+   "veces": 109,
+   "cantidad": 148,
+   "ingreso_mad": 4385,
    "precio_medio": 30,
    "categoria": "Bebidas"
   },
@@ -2172,9 +2172,9 @@
   {
    "nombre": "Mie Goreng",
    "tipo": "Plato",
-   "veces": 100,
-   "cantidad": 112,
-   "ingreso_mad": 7795,
+   "veces": 101,
+   "cantidad": 113,
+   "ingreso_mad": 7870,
    "precio_medio": 70,
    "categoria": "Fideos"
   },
