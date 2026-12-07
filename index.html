@@ -109,6 +109,7 @@
 .toggle .tg.on { background:#d4a35c; color:#1a1510; border-color:#d4a35c; font-weight:700; }
 .bg-veg { background:#2e7d32; color:#fff; font-size:10px; padding:1px 6px; border-radius:6px; vertical-align:middle; }
 .bg-carne { background:#c62828; color:#fff; font-size:10px; padding:1px 6px; border-radius:6px; vertical-align:middle; }
+.bg-nulo { background:#4a3f33; color:#b8ab98; font-size:9.5px; padding:1px 6px; border-radius:6px; vertical-align:middle; font-style:italic; }
 .sub { font-size:10.5px; opacity:.6; margin-top:2px; }
 </style>
 </head>
@@ -186,7 +187,9 @@ function tabla(cont, arr, etiqueta, conVariante) {
   const tot = arr.reduce((s, x) => s + x.cantidad, 0);
   const badge = (v) => v === 'veg'
     ? ' <span class="bg-veg">VEG</span>'
-    : (v === 'carne' ? ' <span class="bg-carne">MEAT</span>' : '');
+    : (v === 'carne'
+        ? ' <span class="bg-carne">MEAT</span>'
+        : ' <span class="bg-nulo">sin desglose</span>');
   el.innerHTML = '<thead><tr><th></th><th>' + etiqueta + '</th><th style="text-align:right">Uds</th>' +
     '<th style="text-align:right">MAD</th><th style="text-align:right">% del grupo</th></tr></thead><tbody>' +
     arr.map((x, i) => {
@@ -221,10 +224,10 @@ function renderTablas() {
   const na = document.getElementById('notaArroz');
   const nn = document.getElementById('notaNoodles');
   if (na) na.textContent = sepA
-    ? 'Cada variante por separado. MEAT / VEG = lo que dice el nombre; sin etiqueta = el histórico no distingue.'
+    ? 'Cada variante por separado. MEAT / VEG = lo que dice el nombre. "Sin desglose" = ventas anteriores a diciembre, cuando el camarero escribía solo "Nasi Goreng" y no se apuntaba si era de carne o veg: no se puede repartir sin inventarlo.'
     : 'Suma de todas las variantes de cada plato (carne + veg).';
   if (nn) nn.textContent = sepN
-    ? 'Cada variante por separado. MEAT / VEG = lo que dice el nombre; sin etiqueta = el histórico no distingue.'
+    ? 'Cada variante por separado. MEAT / VEG = lo que dice el nombre. "Sin desglose" = histórico anterior a diciembre. Mee Siam no va aquí: cuenta como curries.'
     : 'Suma de todas las variantes de cada plato (carne + veg). Mee Siam no va aquí: cuenta como curries.';
 }
 
