@@ -265,7 +265,17 @@ function chartTopPlatos() {
     },
     options: {
       indexAxis: 'y',
-      plugins: { legend: { display: false } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            afterLabel: (c) => {
+              const v = d[c.dataIndex].variantes || [];
+              return v.length ? 'incluye: ' + v.join(' + ') : '';
+            }
+          }
+        }
+      },
       scales: {
         x: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#a89884' } },
         y: { ticks: { color: '#f0e6d8', font: { size: 13 }, autoSkip: false } }
