@@ -12,7 +12,7 @@
   "ingreso_eur": 17045.28,
   "fotos": 72,
   "lineas": 2847,
-  "platos_unicos": 110,
+  "platos_unicos": 109,
   "bebidas_unicas": 27
  },
  "fotos": [
@@ -652,7 +652,6 @@
    "cantidad": 70,
    "ingreso_mad": 5120,
    "variantes": [
-    "Kung Pao au",
     "Kung Pao Aubergine"
    ],
    "precio_medio": 73
@@ -1192,6 +1191,15 @@
    "categoria": "Fideos"
   },
   {
+   "nombre": "Kung Pao Aubergine",
+   "tipo": "Plato",
+   "veces": 5,
+   "cantidad": 5,
+   "ingreso_mad": 365,
+   "precio_medio": 65,
+   "categoria": "Otros"
+  },
+  {
    "nombre": "Beijing Noodles",
    "tipo": "Plato",
    "veces": 4,
@@ -1226,15 +1234,6 @@
    "ingreso_mad": 300,
    "precio_medio": 75,
    "categoria": "Fideos"
-  },
-  {
-   "nombre": "Kung Pao au",
-   "tipo": "Plato",
-   "veces": 4,
-   "cantidad": 4,
-   "ingreso_mad": 300,
-   "precio_medio": 85,
-   "categoria": "Otros"
   },
   {
    "nombre": "Plain Rice",
@@ -1811,15 +1810,6 @@
    "ingreso_mad": 65,
    "precio_medio": 65,
    "categoria": "Fideos"
-  },
-  {
-   "nombre": "Kung Pao Aubergine",
-   "tipo": "Plato",
-   "veces": 1,
-   "cantidad": 1,
-   "ingreso_mad": 65,
-   "precio_medio": 65,
-   "categoria": "Otros"
   }
  ],
  "todos_bebidas": [
@@ -2179,12 +2169,12 @@
    "categoria": "Arroz & Salteados"
   },
   {
-   "nombre": "Kung Pao au",
+   "nombre": "Kung Pao Aubergine",
    "tipo": "Plato",
-   "veces": 4,
-   "cantidad": 4,
-   "ingreso_mad": 300,
-   "precio_medio": 85,
+   "veces": 5,
+   "cantidad": 5,
+   "ingreso_mad": 365,
+   "precio_medio": 65,
    "categoria": "Otros"
   },
   {
@@ -2240,15 +2230,6 @@
    "ingreso_mad": 75,
    "precio_medio": 75,
    "categoria": "Arroz & Salteados"
-  },
-  {
-   "nombre": "Kung Pao Aubergine",
-   "tipo": "Plato",
-   "veces": 1,
-   "cantidad": 1,
-   "ingreso_mad": 65,
-   "precio_medio": 65,
-   "categoria": "Otros"
   }
  ],
  "rank_noodles": [
@@ -2560,12 +2541,12 @@
    "variante": "veg"
   },
   {
-   "nombre": "Kung Pao au",
+   "nombre": "Kung Pao Aubergine",
    "tipo": "Plato",
-   "veces": 4,
-   "cantidad": 4,
-   "ingreso_mad": 300,
-   "precio_medio": 85,
+   "veces": 5,
+   "cantidad": 5,
+   "ingreso_mad": 365,
+   "precio_medio": 65,
    "categoria": "Otros",
    "variante": "veg"
   },
@@ -2628,16 +2609,6 @@
    "precio_medio": 75,
    "categoria": "Arroz & Salteados",
    "variante": "carne"
-  },
-  {
-   "nombre": "Kung Pao Aubergine",
-   "tipo": "Plato",
-   "veces": 1,
-   "cantidad": 1,
-   "ingreso_mad": 65,
-   "precio_medio": 65,
-   "categoria": "Otros",
-   "variante": "veg"
   }
  ],
  "rank_arroz_juntos": [
@@ -2695,7 +2666,6 @@
    "cantidad": 70,
    "ingreso_mad": 5120,
    "variantes": [
-    "Kung Pao au",
     "Kung Pao Aubergine"
    ],
    "precio_medio": 73
