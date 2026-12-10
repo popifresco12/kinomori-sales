@@ -611,10 +611,11 @@
    "nombre": "Korean Bibimbap",
    "tipo": "Plato",
    "categoria": "Arroz & Salteados",
-   "veces": 111,
-   "cantidad": 119,
-   "ingreso_mad": 9165,
+   "veces": 112,
+   "cantidad": 120,
+   "ingreso_mad": 9230,
    "variantes": [
+    "Korean Bibimbap Chicken",
     "Korean Bibimbap Veg"
    ],
    "precio_medio": 77
@@ -901,15 +902,6 @@
    "categoria": "Fideos"
   },
   {
-   "nombre": "Korean Bibimbap",
-   "tipo": "Plato",
-   "veces": 110,
-   "cantidad": 118,
-   "ingreso_mad": 9075,
-   "precio_medio": 80,
-   "categoria": "Arroz & Salteados"
-  },
-  {
    "nombre": "Dandan Noodles",
    "tipo": "Plato",
    "veces": 92,
@@ -917,6 +909,15 @@
    "ingreso_mad": 7815,
    "precio_medio": 75,
    "categoria": "Fideos"
+  },
+  {
+   "nombre": "Korean Bibimbap",
+   "tipo": "Plato",
+   "veces": 71,
+   "cantidad": 76,
+   "ingreso_mad": 5565,
+   "precio_medio": 75,
+   "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Zhajiang Noodles",
@@ -962,6 +963,15 @@
    "ingreso_mad": 4095,
    "precio_medio": 60,
    "categoria": "Curries"
+  },
+  {
+   "nombre": "Korean Bibimbap Chicken",
+   "tipo": "Plato",
+   "veces": 33,
+   "cantidad": 35,
+   "ingreso_mad": 2975,
+   "precio_medio": 85,
+   "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Thai Curry",
@@ -1133,6 +1143,15 @@
    "ingreso_mad": 765,
    "precio_medio": 85,
    "categoria": "Curries"
+  },
+  {
+   "nombre": "Korean Bibimbap Veg",
+   "tipo": "Plato",
+   "veces": 8,
+   "cantidad": 9,
+   "ingreso_mad": 690,
+   "precio_medio": 75,
+   "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Salad",
@@ -1567,15 +1586,6 @@
    "categoria": "Arroz & Salteados"
   },
   {
-   "nombre": "Bibimbap",
-   "tipo": "Plato",
-   "veces": 1,
-   "cantidad": 1,
-   "ingreso_mad": 65,
-   "precio_medio": 65,
-   "categoria": "Arroz & Salteados"
-  },
-  {
    "nombre": "Fried Rice",
    "tipo": "Plato",
    "veces": 1,
@@ -1745,15 +1755,6 @@
    "ingreso_mad": 5,
    "precio_medio": 5,
    "categoria": "Otros"
-  },
-  {
-   "nombre": "Korean Bibimbap Veg",
-   "tipo": "Plato",
-   "veces": 1,
-   "cantidad": 1,
-   "ingreso_mad": 90,
-   "precio_medio": 90,
-   "categoria": "Arroz & Salteados"
   },
   {
    "nombre": "Won Ton",
@@ -2133,10 +2134,10 @@
   {
    "nombre": "Korean Bibimbap",
    "tipo": "Plato",
-   "veces": 110,
-   "cantidad": 118,
-   "ingreso_mad": 9075,
-   "precio_medio": 80,
+   "veces": 71,
+   "cantidad": 76,
+   "ingreso_mad": 5565,
+   "precio_medio": 75,
    "categoria": "Arroz & Salteados"
   },
   {
@@ -2167,6 +2168,15 @@
    "categoria": "Otros"
   },
   {
+   "nombre": "Korean Bibimbap Chicken",
+   "tipo": "Plato",
+   "veces": 33,
+   "cantidad": 35,
+   "ingreso_mad": 2975,
+   "precio_medio": 85,
+   "categoria": "Arroz & Salteados"
+  },
+  {
    "nombre": "Eggplant Lover",
    "tipo": "Plato",
    "veces": 20,
@@ -2182,6 +2192,15 @@
    "cantidad": 22,
    "ingreso_mad": 1430,
    "precio_medio": 65,
+   "categoria": "Arroz & Salteados"
+  },
+  {
+   "nombre": "Korean Bibimbap Veg",
+   "tipo": "Plato",
+   "veces": 8,
+   "cantidad": 9,
+   "ingreso_mad": 690,
+   "precio_medio": 75,
    "categoria": "Arroz & Salteados"
   },
   {
@@ -2227,15 +2246,6 @@
    "cantidad": 1,
    "ingreso_mad": 60,
    "precio_medio": 60,
-   "categoria": "Arroz & Salteados"
-  },
-  {
-   "nombre": "Korean Bibimbap Veg",
-   "tipo": "Plato",
-   "veces": 1,
-   "cantidad": 1,
-   "ingreso_mad": 90,
-   "precio_medio": 90,
    "categoria": "Arroz & Salteados"
   },
   {
@@ -2499,10 +2509,10 @@
   {
    "nombre": "Korean Bibimbap",
    "tipo": "Plato",
-   "veces": 110,
-   "cantidad": 118,
-   "ingreso_mad": 9075,
-   "precio_medio": 80,
+   "veces": 71,
+   "cantidad": 76,
+   "ingreso_mad": 5565,
+   "precio_medio": 75,
    "categoria": "Arroz & Salteados",
    "variante": ""
   },
@@ -2537,6 +2547,16 @@
    "variante": ""
   },
   {
+   "nombre": "Korean Bibimbap Chicken",
+   "tipo": "Plato",
+   "veces": 33,
+   "cantidad": 35,
+   "ingreso_mad": 2975,
+   "precio_medio": 85,
+   "categoria": "Arroz & Salteados",
+   "variante": "carne"
+  },
+  {
    "nombre": "Eggplant Lover",
    "tipo": "Plato",
    "veces": 20,
@@ -2553,6 +2573,16 @@
    "cantidad": 22,
    "ingreso_mad": 1430,
    "precio_medio": 65,
+   "categoria": "Arroz & Salteados",
+   "variante": "veg"
+  },
+  {
+   "nombre": "Korean Bibimbap Veg",
+   "tipo": "Plato",
+   "veces": 8,
+   "cantidad": 9,
+   "ingreso_mad": 690,
+   "precio_medio": 75,
    "categoria": "Arroz & Salteados",
    "variante": "veg"
   },
@@ -2607,16 +2637,6 @@
    "variante": ""
   },
   {
-   "nombre": "Korean Bibimbap Veg",
-   "tipo": "Plato",
-   "veces": 1,
-   "cantidad": 1,
-   "ingreso_mad": 90,
-   "precio_medio": 90,
-   "categoria": "Arroz & Salteados",
-   "variante": "veg"
-  },
-  {
    "nombre": "Nasi Goreng Beef",
    "tipo": "Plato",
    "veces": 1,
@@ -2656,10 +2676,11 @@
    "nombre": "Korean Bibimbap",
    "tipo": "Plato",
    "categoria": "Arroz & Salteados",
-   "veces": 111,
-   "cantidad": 119,
-   "ingreso_mad": 9165,
+   "veces": 112,
+   "cantidad": 120,
+   "ingreso_mad": 9230,
    "variantes": [
+    "Korean Bibimbap Chicken",
     "Korean Bibimbap Veg"
    ],
    "precio_medio": 77
