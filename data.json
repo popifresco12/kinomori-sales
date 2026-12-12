@@ -4,8 +4,13 @@
   "fuente": "kinomori_comandas.xlsx (75 hojas de comandas manuscritas)",
   "moneda": "MAD (dirhams marroquíes)",
   "eur_rate": 10.8,
-  "generated_at": "2026-12-12",
-  "nota": "Incluye 9 hojas de menú ampliado. Catálogo normalizado (sinónimos unificados). Bebidas fuera del top platos."
+  "generated_at": "2026-12-13",
+  "nota": "Incluye 9 hojas de menú ampliado. Catálogo normalizado (sinónimos unificados). Bebidas fuera del top platos. CERRADO LOS VIERNES: los huecos de viernes en el gráfico son cierre del local, no falta de datos (excepciones con venta: 18-sep y 02-oct-2026).",
+  "cierre_semanal": "viernes",
+  "excepciones_cierre": [
+   "2026-09-18",
+   "2026-10-02"
+  ]
  },
  "totales": {
   "ingreso_mad": 196194.0,
