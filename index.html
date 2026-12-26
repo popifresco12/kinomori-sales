@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kinomori — Dashboard de Ventas</title>
+<title>Kinomori</title>
 <script src="vendor/chart.umd.min.js"></script>
 <style>
   :root {
@@ -27,6 +27,13 @@
     padding: 1.5rem;
     min-height: 100vh;
   }
+  .langbar { display:flex; justify-content:center; gap:8px; margin-bottom:1.2rem; flex-wrap:wrap; }
+  .langbar .lg {
+    background:#2a2119; color:#c9bda9; border:1px solid #3d3226; border-radius:999px;
+    padding:6px 16px; font-size:12.5px; font-family:inherit; cursor:pointer;
+  }
+  .langbar .lg.on { background:#d4a35c; color:#1a1510; border-color:#d4a35c; font-weight:700; }
+
   .header { text-align: center; margin-bottom: 2rem; }
   .header h1 {
     font-size: clamp(1.6rem, 4vw, 2.4rem);
@@ -115,9 +122,15 @@
 </head>
 <body>
 
+<div class="langbar" id="langbar">
+  <button class="lg" data-lang="es">ES · Español</button>
+  <button class="lg" data-lang="en">EN · English</button>
+  <button class="lg" data-lang="zh">中文</button>
+</div>
+
 <div class="header">
-  <h1>木の森 Kinomori <span>· Dashboard de Ventas</span></h1>
-  <div class="sub">Comandas reales del restaurante — Tamraght, Marruecos</div>
+  <h1>木の森 Kinomori <span id="brandSub"></span></h1>
+  <div class="sub" id="headerSub"></div>
   <div class="date" id="metaDate"></div>
 </div>
 
@@ -125,39 +138,39 @@
 
 <div class="charts-grid">
   <div class="chart-card full">
-    <h3>🍽️ Top 10 platos más vendidos</h3>
+    <h3 id="tTopDishes"></h3>
     <div class="chart-box tall"><canvas id="topPlatos"></canvas></div>
-    <div class="note">Por cantidad de unidades vendidas (19 fotos de comandas)</div>
+    <div class="note" id="nTopDishes"></div>
   </div>
   <div class="chart-card">
-    <h3>🥤 Top bebidas</h3>
+    <h3 id="tTopDrinks"></h3>
     <div class="chart-box tall"><canvas id="topBebidas"></canvas></div>
-    <div class="note">Cola domina; agua embotellada y sparkling le siguen</div>
+    <div class="note" id="nTopDrinks"></div>
   </div>
   <div class="chart-card">
-    <h3>📈 Ingresos por día de comandas</h3>
+    <h3 id="tRevDay"></h3>
     <div class="chart-box"><canvas id="ingresosDia"></canvas></div>
-    <div class="note">Cada barra = una foto de comandas (día de servicio). MAD</div>
+    <div class="note" id="nRevDay"></div>
   </div>
   <div class="chart-card">
-    <h3>🏷️ Distribución por categoría</h3>
+    <h3 id="tCats"></h3>
     <div class="chart-box"><canvas id="categorias"></canvas></div>
-    <div class="note">Platos principales dominan el ticket</div>
+    <div class="note" id="nCats"></div>
   </div>
   <div class="chart-card full">
-    <h3>🍚 Ranking de arroces</h3>
+    <h3 id="tRice"></h3>
     <div class="toggle">
-      <button class="tg on" data-fam="arroz" data-modo="juntos">Juntos (veg + carne)</button>
-      <button class="tg" data-fam="arroz" data-modo="separados">Separados</button>
+      <button class="tg on" data-fam="arroz" data-modo="juntos" id="tgRiceTogether"></button>
+      <button class="tg" data-fam="arroz" data-modo="separados" id="tgRiceSplit"></button>
     </div>
     <table class="rank-table" id="tablaArroz"></table>
     <div class="note" id="notaArroz"></div>
   </div>
   <div class="chart-card full">
-    <h3>🍜 Ranking de noodles</h3>
+    <h3 id="tNoodles"></h3>
     <div class="toggle">
-      <button class="tg on" data-fam="noodles" data-modo="juntos">Juntos (veg + carne)</button>
-      <button class="tg" data-fam="noodles" data-modo="separados">Separados</button>
+      <button class="tg on" data-fam="noodles" data-modo="juntos" id="tgNoodlesTogether"></button>
+      <button class="tg" data-fam="noodles" data-modo="separados" id="tgNoodlesSplit"></button>
     </div>
     <table class="rank-table" id="tablaNoodles"></table>
     <div class="note" id="notaNoodles"></div>
@@ -165,46 +178,190 @@
 </div>
 
 <div class="footer">
-  <p>Datos extraídos de comandas manuscritas del restaurante · Moneda: MAD (dirhams) · Conversión EUR: 1 € ≈ 10,8 MAD</p>
+  <p id="footLine"></p>
   <p id="metaFooter"></p>
 </div>
 
 <script>
+/* ------------------------------------------------------------------ *
+ *  Textos en los tres idiomas (es / en / zh)
+ * ------------------------------------------------------------------ */
+const I18N = {
+  es: {
+    locale: 'es-ES',
+    title: 'Kinomori — Dashboard de Ventas',
+    brandSub: '· Dashboard de Ventas',
+    headerSub: 'Comandas reales del restaurante — Tamraght, Marruecos',
+    metaDate: (g) => '📅 Datos: ' + g + ' · Moneda: MAD (dirhams marroquíes)',
+    kpi: {
+      revenue: 'Ingresos totales',
+      days: 'Días de comandas',
+      lines: 'Líneas de pedido',
+      dishes: 'Platos distintos',
+      drinks: 'Bebidas distintas',
+      avg: 'Ticket medio / día'
+    },
+    charts: {
+      topDishes: '🍽️ Top 10 platos más vendidos',
+      topDishesNote: (n) => 'Por cantidad de unidades vendidas (' + n + ' fotos de comandas)',
+      topDrinks: '🥤 Top bebidas',
+      topDrinksNote: 'Cola domina; agua embotellada y sparkling le siguen',
+      revDay: '📈 Ingresos por día de comandas',
+      revDayNote: 'Cada barra = una foto de comandas (día de servicio). MAD',
+      cats: '🏷️ Distribución por categoría',
+      catsNote: 'Platos principales dominan el ticket',
+      rice: '🍚 Ranking de arroces',
+      noodles: '🍜 Ranking de noodles'
+    },
+    toggle: { together: 'Juntos (veg + carne)', split: 'Separados' },
+    table: { uds: 'Uds', mad: 'MAD', pct: '% del grupo', noData: 'Sin datos', includes: 'incluye ' },
+    badge: { veg: 'VEG', meat: 'MEAT', none: 'sin desglose', vegCol: 'Arroz', noodCol: 'Noodles' },
+    notes: {
+      riceSplit: 'Cada variante por separado. MEAT / VEG = lo que dice el nombre. "Sin desglose" = ventas anteriores a diciembre, cuando el camarero escribía solo "Nasi Goreng" y no se apuntaba si era de carne o veg: no se puede repartir sin inventarlo.',
+      riceTogether: 'Suma de todas las variantes de cada plato (carne + veg).',
+      noodlesSplit: 'Cada variante por separado. MEAT / VEG = lo que dice el nombre. "Sin desglose" = histórico anterior a diciembre. Mee Siam no va aquí: cuenta como curries.',
+      noodlesTogether: 'Suma de todas las variantes de cada plato (carne + veg). Mee Siam no va aquí: cuenta como curries.'
+    },
+    chartWords: { unitsSold: 'Unidades vendidas', units: 'Unidades', includes: 'incluye:', photo: 'Foto ' },
+    footLine: (rate) => 'Datos extraídos de comandas manuscritas del restaurante · Moneda: MAD (dirhams) · Conversión EUR: 1 € ≈ ' + rate + ' MAD',
+    dataNote: 'Incluye 9 hojas de menú ampliado. Catálogo normalizado (sinónimos unificados). Bebidas fuera del top platos. CERRADO LOS VIERNES: los huecos de viernes en el gráfico son cierre del local, no falta de datos (excepciones con venta: 18-sep y 02-oct-2026).',
+    error: '⚠️ Error cargando data.json: '
+  },
+  en: {
+    locale: 'en-US',
+    title: 'Kinomori — Sales Dashboard',
+    brandSub: '· Sales Dashboard',
+    headerSub: 'Real restaurant orders — Tamraght, Morocco',
+    metaDate: (g) => '📅 Data: ' + g + ' · Currency: MAD (Moroccan dirhams)',
+    kpi: {
+      revenue: 'Total revenue',
+      days: 'Order days',
+      lines: 'Order lines',
+      dishes: 'Distinct dishes',
+      drinks: 'Distinct drinks',
+      avg: 'Average ticket / day'
+    },
+    charts: {
+      topDishes: '🍽️ Top 10 best-selling dishes',
+      topDishesNote: (n) => 'By units sold (' + n + ' order photos)',
+      topDrinks: '🥤 Top drinks',
+      topDrinksNote: 'Cola leads; bottled water and sparkling water follow',
+      revDay: '📈 Revenue per order day',
+      revDayNote: 'Each bar = one order photo (service day). MAD',
+      cats: '🏷️ Revenue by category',
+      catsNote: 'Main dishes dominate the ticket',
+      rice: '🍚 Rice ranking',
+      noodles: '🍜 Noodles ranking'
+    },
+    toggle: { together: 'Together (veg + meat)', split: 'Split' },
+    table: { uds: 'Units', mad: 'MAD', pct: '% of group', noData: 'No data', includes: 'includes ' },
+    badge: { veg: 'VEG', meat: 'MEAT', none: 'no breakdown', vegCol: 'Rice', noodCol: 'Noodles' },
+    notes: {
+      riceSplit: 'Each variant separately. MEAT / VEG = whatever the name says. "No breakdown" = sales before December, when the waiter only wrote "Nasi Goreng" without meat or veg: it cannot be split without making it up.',
+      riceTogether: 'All variants of each dish added together (meat + veg).',
+      noodlesSplit: 'Each variant separately. MEAT / VEG = whatever the name says. "No breakdown" = earlier history before December. Mee Siam is not here: it counts as curries.',
+      noodlesTogether: 'All variants of each dish added together (meat + veg). Mee Siam is not here: it counts as curries.'
+    },
+    chartWords: { unitsSold: 'Units sold', units: 'Units', includes: 'includes:', photo: 'Photo ' },
+    footLine: (rate) => 'Data taken from the restaurant\'s handwritten order slips · Currency: MAD (dirhams) · EUR conversion: 1 € ≈ ' + rate + ' MAD',
+    dataNote: 'Includes 9 expanded menu sheets. Normalised catalogue (synonyms merged). Drinks kept out of the dishes top. CLOSED ON FRIDAYS: the Friday gaps in the chart are the restaurant being closed, not missing data (exceptions with sales: 18-Sep and 02-Oct-2026).',
+    error: '⚠️ Error loading data.json: '
+  },
+  zh: {
+    locale: 'zh-CN',
+    title: 'Kinomori — 销售看板',
+    brandSub: '· 销售看板',
+    headerSub: '餐厅真实订单 — 摩洛哥 塔姆拉格特',
+    metaDate: (g) => '📅 数据：' + g + ' · 货币：MAD（摩洛哥迪拉姆）',
+    kpi: {
+      revenue: '总收入',
+      days: '订单天数',
+      lines: '订单行数',
+      dishes: '菜品种类',
+      drinks: '饮品种类',
+      avg: '日均客单价'
+    },
+    charts: {
+      topDishes: '🍽️ 销量前十的菜品',
+      topDishesNote: (n) => '按售出数量统计（' + n + ' 张订单照片）',
+      topDrinks: '🥤 饮品排行',
+      topDrinksNote: '可乐最多；瓶装水和气泡水紧随其后',
+      revDay: '📈 每个订单日的营业额',
+      revDayNote: '每根柱子 = 一张订单照片（一个营业日）。单位：MAD',
+      cats: '🏷️ 各类别占比',
+      catsNote: '主菜占账单的大部分',
+      rice: '🍚 米饭类排行',
+      noodles: '🍜 面条类排行'
+    },
+    toggle: { together: '合并（素食 + 肉类）', split: '分开' },
+    table: { uds: '数量', mad: 'MAD', pct: '组内占比', noData: '暂无数据', includes: '包含 ' },
+    badge: { veg: '素', meat: '肉', none: '无细分', vegCol: '米饭', noodCol: '面条' },
+    notes: {
+      riceSplit: '每个口味分开统计。MEAT / VEG 按菜名判断。"无细分" = 12 月之前的销售：服务员只写了 "Nasi Goreng"，没写是肉还是素，无法拆分，否则就是编数据。',
+      riceTogether: '同一道菜的所有口味相加（肉 + 素）。',
+      noodlesSplit: '每个口味分开统计。MEAT / VEG 按菜名判断。"无细分" = 12 月之前的历史数据。Mee Siam 不在这里：它算作咖喱。',
+      noodlesTogether: '同一道菜的所有口味相加（肉 + 素）。Mee Siam 不在这里：它算作咖喱。'
+    },
+    chartWords: { unitsSold: '售出数量', units: '数量', includes: '包含：', photo: '照片 ' },
+    footLine: (rate) => '数据来自餐厅手写点菜单 · 货币：MAD（迪拉姆） · 欧元换算：1 € ≈ ' + rate + ' MAD',
+    dataNote: '包含 9 份扩展菜单。目录已规范化（同义词合并）。饮品不计入菜品排行。周五休息：图表中周五的空缺是餐厅休息，不是数据缺失（营业例外：2026-09-18 与 2026-10-02）。',
+    error: '⚠️ 加载 data.json 出错：'
+  }
+};
+
+/* Categorías del data.json (español) -> nombre visible en cada idioma */
+const CAT_I18N = {
+  'Arroz & Salteados': { es:'Arroz & Salteados', en:'Rice & Stir-fries', zh:'米饭与炒菜' },
+  'Combos & Bowls':    { es:'Combos & Bowls',    en:'Combos & Bowls',    zh:'套餐与盖饭' },
+  'Curries':           { es:'Curries',           en:'Curries',           zh:'咖喱' },
+  'Dumplings':         { es:'Dumplings',         en:'Dumplings',         zh:'饺子' },
+  'Fideos':            { es:'Fideos',            en:'Noodles',           zh:'面条' },
+  'Otros':             { es:'Otros',             en:'Others',            zh:'其他' },
+  'Postres':           { es:'Postres',           en:'Desserts',          zh:'甜点' },
+  'Sopas':             { es:'Sopas',             en:'Soups',             zh:'汤' },
+  'Bebidas':           { es:'Bebidas',           en:'Drinks',            zh:'饮品' }
+};
+
+let lang = 'es';
+function tr() { return I18N[lang]; }
+function catName(c) { const e = CAT_I18N[c]; return e ? (e[lang] || c) : c; }
+function nfmt(v) { return Number(v).toLocaleString(tr().locale); }
+function fmtMAD(v) { return nfmt(Math.round(v)) + ' MAD'; }
+function fmtEUR(v) { return '≈ ' + nfmt(Math.round(v)) + ' €'; }
+
 let topPlatos = [], topBebidas = [], fotos = [], totales = {}, meta = {};
 let rankArroz = [], rankNoodles = [];
 let rankArrozJ = [], rankArrozS = [], rankNoodlesJ = [], rankNoodlesS = [];
-
-function fmtMAD(v) { return Math.round(v).toLocaleString('es-ES') + ' MAD'; }
-function fmtEUR(v) { return '≈ ' + Math.round(v).toLocaleString('es-ES') + ' €'; }
+const charts = {};
 
 const PALETTE = ['#d4a35c','#c86b4a','#7fb069','#7a9eb1','#a88bc7','#d4885c','#8b9e6b','#b17a5a','#6b8e9e','#9e7bb5','#c9a86a','#e0b060'];
-
 
 function tabla(cont, arr, etiqueta, conVariante) {
   const el = document.getElementById(cont);
   if (!el) return;
-  if (!arr || !arr.length) { el.innerHTML = '<tr><td>Sin datos</td></tr>'; return; }
+  const txt = tr();
+  if (!arr || !arr.length) { el.innerHTML = '<tr><td>' + txt.table.noData + '</td></tr>'; return; }
   const tot = arr.reduce((s, x) => s + x.cantidad, 0);
   const badge = (v) => v === 'veg'
-    ? ' <span class="bg-veg">VEG</span>'
+    ? ' <span class="bg-veg">' + txt.badge.veg + '</span>'
     : (v === 'carne'
-        ? ' <span class="bg-carne">MEAT</span>'
-        : ' <span class="bg-nulo">sin desglose</span>');
-  el.innerHTML = '<thead><tr><th></th><th>' + etiqueta + '</th><th style="text-align:right">Uds</th>' +
-    '<th style="text-align:right">MAD</th><th style="text-align:right">% del grupo</th></tr></thead><tbody>' +
+        ? ' <span class="bg-carne">' + txt.badge.meat + '</span>'
+        : ' <span class="bg-nulo">' + txt.badge.none + '</span>');
+  el.innerHTML = '<thead><tr><th></th><th>' + etiqueta + '</th><th style="text-align:right">' + txt.table.uds + '</th>' +
+    '<th style="text-align:right">' + txt.table.mad + '</th><th style="text-align:right">' + txt.table.pct + '</th></tr></thead><tbody>' +
     arr.map((x, i) => {
       const pct = tot ? (x.cantidad / tot * 100) : 0;
       let nombre = x.nombre;
       if (conVariante) {
         nombre += badge(x.variante);
       } else if (x.variantes && x.variantes.length) {
-        nombre += '<div class="sub">incluye ' + x.variantes.join(' + ') + '</div>';
+        nombre += '<div class="sub">' + txt.table.includes + x.variantes.join(' + ') + '</div>';
       }
       return '<tr class="' + (i < 3 ? 'top' : '') + '">' +
         '<td class="pos">' + (i + 1) + '</td>' +
         '<td>' + nombre + '</td>' +
         '<td class="num">' + Math.round(x.cantidad) + '</td>' +
-        '<td class="num">' + Math.round(x.ingreso_mad).toLocaleString('es-ES') + '</td>' +
+        '<td class="num">' + nfmt(Math.round(x.ingreso_mad)) + '</td>' +
         '<td class="num">' + pct.toFixed(1) + '%</td></tr>';
     }).join('') + '</tbody>';
 }
@@ -217,50 +374,52 @@ function listaDe(fam) {
 }
 
 function renderTablas() {
+  const txt = tr();
   const sepA = MODO.arroz === 'separados';
   const sepN = MODO.noodles === 'separados';
-  tabla('tablaArroz', listaDe('arroz'), 'Arroz', sepA);
-  tabla('tablaNoodles', listaDe('noodles'), 'Noodles', sepN);
+  tabla('tablaArroz', listaDe('arroz'), txt.badge.vegCol, sepA);
+  tabla('tablaNoodles', listaDe('noodles'), txt.badge.noodCol, sepN);
   const na = document.getElementById('notaArroz');
   const nn = document.getElementById('notaNoodles');
-  if (na) na.textContent = sepA
-    ? 'Cada variante por separado. MEAT / VEG = lo que dice el nombre. "Sin desglose" = ventas anteriores a diciembre, cuando el camarero escribía solo "Nasi Goreng" y no se apuntaba si era de carne o veg: no se puede repartir sin inventarlo.'
-    : 'Suma de todas las variantes de cada plato (carne + veg).';
-  if (nn) nn.textContent = sepN
-    ? 'Cada variante por separado. MEAT / VEG = lo que dice el nombre. "Sin desglose" = histórico anterior a diciembre. Mee Siam no va aquí: cuenta como curries.'
-    : 'Suma de todas las variantes de cada plato (carne + veg). Mee Siam no va aquí: cuenta como curries.';
+  if (na) na.textContent = sepA ? txt.notes.riceSplit : txt.notes.riceTogether;
+  if (nn) nn.textContent = sepN ? txt.notes.noodlesSplit : txt.notes.noodlesTogether;
 }
 
 function renderStats() {
   const grid = document.getElementById('statsGrid');
   const t = totales;
+  const txt = tr();
   const cards = [
-    { v: fmtMAD(t.ingreso_mad), e: fmtEUR(t.ingreso_eur), l: 'Ingresos totales' },
-    { v: t.fotos, l: 'Días de comandas' },
-    { v: t.lineas.toLocaleString('es-ES'), l: 'Líneas de pedido' },
-    { v: t.platos_unicos, l: 'Platos distintos' },
-    { v: t.bebidas_unicas, l: 'Bebidas distintas' },
-    { v: fmtMAD(t.ingreso_mad / t.fotos), l: 'Ticket medio / día' },
+    { v: fmtMAD(t.ingreso_mad), e: fmtEUR(t.ingreso_eur), l: txt.kpi.revenue },
+    { v: t.fotos, l: txt.kpi.days },
+    { v: nfmt(t.lineas), l: txt.kpi.lines },
+    { v: t.platos_unicos, l: txt.kpi.dishes },
+    { v: t.bebidas_unicas, l: txt.kpi.drinks },
+    { v: fmtMAD(t.ingreso_mad / t.fotos), l: txt.kpi.avg }
   ];
   grid.innerHTML = cards.map(c => `
     <div class="stat-card">
-      <div class="value">${c.v}${c.e ? '' : ''}</div>
+      <div class="value">${c.v}</div>
       ${c.e ? `<div class="eur">${c.e}</div>` : ''}
       <div class="label">${c.l}</div>
     </div>`).join('');
 }
 
+function kill(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
 function chartTopPlatos() {
+  kill('topPlatos');
+  const txt = tr();
   const d = topPlatos.slice(0, 10);
-  new Chart(document.getElementById('topPlatos'), {
+  charts['topPlatos'] = new Chart(document.getElementById('topPlatos'), {
     type: 'bar',
     data: {
       labels: d.map(x => x.nombre),
       datasets: [{
-        label: 'Unidades vendidas',
+        label: txt.chartWords.unitsSold,
         data: d.map(x => x.cantidad),
         backgroundColor: d.map((_, i) => PALETTE[i % PALETTE.length]),
-        borderRadius: 6,
+        borderRadius: 6
       }]
     },
     options: {
@@ -271,7 +430,7 @@ function chartTopPlatos() {
           callbacks: {
             afterLabel: (c) => {
               const v = d[c.dataIndex].variantes || [];
-              return v.length ? 'incluye: ' + v.join(' + ') : '';
+              return v.length ? txt.chartWords.includes + ' ' + v.join(' + ') : '';
             }
           }
         }
@@ -287,16 +446,18 @@ function chartTopPlatos() {
 }
 
 function chartTopBebidas() {
+  kill('topBebidas');
+  const txt = tr();
   const d = topBebidas.slice(0, 8);
-  new Chart(document.getElementById('topBebidas'), {
+  charts['topBebidas'] = new Chart(document.getElementById('topBebidas'), {
     type: 'bar',
     data: {
       labels: d.map(x => x.nombre),
       datasets: [{
-        label: 'Unidades',
+        label: txt.chartWords.units,
         data: d.map(x => x.cantidad),
         backgroundColor: d.map((_, i) => ['#7a9eb1','#7fb069','#8b9e6b','#6b8e9e','#9e7bb5','#d4a35c','#7fb069','#a88bc7'][i]),
-        borderRadius: 6,
+        borderRadius: 6
       }]
     },
     options: {
@@ -318,9 +479,11 @@ function fmtFecha(iso) {
 }
 
 function chartIngresosDia() {
-  const labels = fotos.map(f => (f.fecha ? fmtFecha(f.fecha) : 'Foto ' + f.foto));
+  kill('ingresosDia');
+  const txt = tr();
+  const labels = fotos.map(f => (f.fecha ? fmtFecha(f.fecha) : txt.chartWords.photo + f.foto));
   const data = fotos.map(f => Math.round(f.ingreso_mad));
-  new Chart(document.getElementById('ingresosDia'), {
+  charts['ingresosDia'] = new Chart(document.getElementById('ingresosDia'), {
     type: 'bar',
     data: {
       labels,
@@ -328,12 +491,12 @@ function chartIngresosDia() {
         label: 'MAD',
         data,
         backgroundColor: data.map(v => v > 2000 ? '#c86b4a' : '#d4a35c'),
-        borderRadius: 5,
+        borderRadius: 5
       }]
     },
     options: {
       plugins: { legend: { display: false }, tooltip: { callbacks: {
-        title: (items) => { const f = fotos[items[0].dataIndex]; return 'Foto ' + f.foto + (f.fecha ? ' · ' + f.fecha : ''); }
+        title: (items) => { const f = fotos[items[0].dataIndex]; return txt.chartWords.photo + f.foto + (f.fecha ? ' · ' + f.fecha : ''); }
       } } },
       scales: {
         x: { grid: { display: false }, ticks: { color: '#a89884', font: { size: 9 } } },
@@ -345,25 +508,26 @@ function chartIngresosDia() {
 }
 
 function chartCategorias() {
-  // agregar por categoría desde topPlatos + topBebidas (todos)
+  kill('categorias');
   const cats = {};
   [...(window._todosPlatos || []), ...(window._todosBebidas || [])].forEach(x => {
     cats[x.categoria] = (cats[x.categoria] || 0) + x.ingreso_mad;
   });
-  const labels = Object.keys(cats);
-  const data = labels.map(l => Math.round(cats[l]));
+  const keys = Object.keys(cats);
+  const labels = keys.map(catName);
+  const data = keys.map(l => Math.round(cats[l]));
   const colors = { 'Dumplings': '#c86b4a', 'Fideos': '#d4a35c', 'Arroz & Salteados': '#8b9e6b',
                    'Curries': '#a88bc7', 'Sopas': '#7a9eb1', 'Combos & Bowls': '#e0b060',
                    'Postres': '#c98bb0', 'Tienda': '#9c7b5a',
                    'Otros': '#b08a6e', 'Bebidas': '#7fb069' };
-  new Chart(document.getElementById('categorias'), {
+  charts['categorias'] = new Chart(document.getElementById('categorias'), {
     type: 'doughnut',
     data: {
       labels,
       datasets: [{
         data,
-        backgroundColor: labels.map(l => colors[l] || '#8b9e6b'),
-        borderWidth: 0,
+        backgroundColor: keys.map(l => colors[l] || '#8b9e6b'),
+        borderWidth: 0
       }]
     },
     options: {
@@ -375,6 +539,67 @@ function chartCategorias() {
   });
 }
 
+/* ---------------------------------- *
+ *  Idioma
+ * ---------------------------------- */
+function applyStatic() {
+  const txt = tr();
+  document.documentElement.lang = (lang === 'zh' ? 'zh-CN' : lang);
+  document.title = txt.title;
+  document.getElementById('brandSub').textContent = txt.brandSub;
+  document.getElementById('headerSub').textContent = txt.headerSub;
+  document.getElementById('metaDate').textContent = txt.metaDate(meta.generated_at || '');
+  document.getElementById('tTopDishes').textContent = txt.charts.topDishes;
+  document.getElementById('nTopDishes').textContent = txt.charts.topDishesNote(fotos.length);
+  document.getElementById('tTopDrinks').textContent = txt.charts.topDrinks;
+  document.getElementById('nTopDrinks').textContent = txt.charts.topDrinksNote;
+  document.getElementById('tRevDay').textContent = txt.charts.revDay;
+  document.getElementById('nRevDay').textContent = txt.charts.revDayNote;
+  document.getElementById('tCats').textContent = txt.charts.cats;
+  document.getElementById('nCats').textContent = txt.charts.catsNote;
+  document.getElementById('tRice').textContent = txt.charts.rice;
+  document.getElementById('tNoodles').textContent = txt.charts.noodles;
+  document.getElementById('tgRiceTogether').textContent = txt.toggle.together;
+  document.getElementById('tgRiceSplit').textContent = txt.toggle.split;
+  document.getElementById('tgNoodlesTogether').textContent = txt.toggle.together;
+  document.getElementById('tgNoodlesSplit').textContent = txt.toggle.split;
+  document.getElementById('footLine').textContent = txt.footLine(meta.eur_rate || 10.8);
+  document.getElementById('metaFooter').textContent = txt.dataNote;
+  document.querySelectorAll('#langbar .lg').forEach(b => {
+    b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+  });
+}
+
+function renderAll() {
+  applyStatic();
+  renderStats();
+  renderTablas();
+  chartTopPlatos();
+  chartTopBebidas();
+  chartIngresosDia();
+  chartCategorias();
+}
+
+function setLang(l) {
+  if (!I18N[l]) l = 'es';
+  lang = l;
+  try { localStorage.setItem('kinomori_lang', l); } catch (e) {}
+  renderAll();
+}
+
+document.querySelectorAll('#langbar .lg').forEach(b => {
+  b.addEventListener('click', () => setLang(b.getAttribute('data-lang')));
+});
+
+/* idioma inicial: el guardado, si no el del navegador, si no español */
+(function initLang() {
+  let saved = null;
+  try { saved = localStorage.getItem('kinomori_lang'); } catch (e) {}
+  if (saved && I18N[saved]) { lang = saved; return; }
+  const n = (navigator.language || 'es').toLowerCase();
+  lang = n.startsWith('zh') ? 'zh' : (n.startsWith('en') ? 'en' : 'es');
+})();
+
 (async function init() {
   try {
     const res = await fetch('data.json', { cache: 'no-store' });
@@ -383,9 +608,6 @@ function chartCategorias() {
     fotos = d.fotos; totales = d.totales; meta = d.meta;
     window._todosPlatos = d.todos_platos || [];
     window._todosBebidas = d.todos_bebidas || [];
-
-    document.getElementById('metaDate').textContent = '📅 Datos: ' + (meta.generated_at || '') + ' · ' + (meta.moneda || '');
-    document.getElementById('metaFooter').textContent = meta.nota || '';
 
     rankArroz = d.rank_arroz || [];
     rankNoodles = d.rank_noodles || [];
@@ -405,14 +627,10 @@ function chartCategorias() {
         renderTablas();
       });
     });
-    renderStats();
-    renderTablas();
-    chartTopPlatos();
-    chartTopBebidas();
-    chartIngresosDia();
-    chartCategorias();
+
+    renderAll();
   } catch (e) {
-    document.body.innerHTML += '<p style="text-align:center;color:#c86b4a;margin-top:2rem">⚠️ Error cargando data.json: ' + e.message + '</p>';
+    document.body.innerHTML += '<p style="text-align:center;color:#c86b4a;margin-top:2rem">' + tr().error + e.message + '</p>';
   }
 })();
 </script>
